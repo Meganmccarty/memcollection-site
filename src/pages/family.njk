@@ -67,7 +67,7 @@ permalink: "/orders/{{ family.order.name.toLowerCase() }}/{{ family.name.toLower
         <span id="subfamily-list-label-{{ subfamily.name }}" hidden>Species under subfamily {{ subfamily.name }}</span>
         <p class="empty-subfamily hide">There are no species pages in this subfamily.</p>
         <ul aria-labelledby="subfamily-list-label-{{ subfamily.name }}" class="taxonomy-list">
-            {% for page in pages | sort(attribute='species.p3') %}
+            {% for page in pages | sort(attribute='species.ps') %}
                 {% if page.subfamily.name === subfamily.name %}
                     <li>
                         <a href="/orders/{{ family.order.name.toLowerCase() }}/{{ family.name.toLowerCase() }}/{{ page.slug }}">

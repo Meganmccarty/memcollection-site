@@ -318,6 +318,11 @@ export function configureTableHeaders(
 export function createSpecimenTableRows(filteredSpecimens: Specimen[]): void {
     const tableBody = document.querySelector('table tbody');
 
+    if (!tableBody) return;
+
+    // First clear out initial table rows
+    tableBody.innerHTML = '';
+
     filteredSpecimens.forEach((specimen: Specimen) => {
         const tableRow = document.createElement('tr');
 
@@ -360,6 +365,8 @@ export function toggleLoader(loading: boolean) {
  * @param inputCheckboxes - An array containing all of the input checkboxes in the filters form
  * @param specimens - An array containing all of the specimens
  * @param markers - A Leaflet layerGroup for all of the specimen markers
+ * @param renderTable - A boolean that controls whether the table rows should be rendered with
+ * JavaScript
  */
 export function filterSpecimensInMapAndTable(
     inputFields: HTMLInputElement[],
@@ -367,6 +374,7 @@ export function filterSpecimensInMapAndTable(
     specimens: Specimen[],
     markers: L.LayerGroup,
     currentURL: URL,
+    renderTable: boolean,
 ) {
     // Destructure the arrays containing the input fields and input checkboxes
     const [speciesInput, stateInput, dateInput]: HTMLInputElement[] = inputFields;
@@ -401,8 +409,6 @@ export function filterSpecimensInMapAndTable(
     const specimensWithGPS = getSpecimensWithGPS(filteredSpecimens);
 
     // Get counts for all specimens and only specimens with GPS data
-    // const GPSCount = getCount(specimensWithGPS).toString();
-    // const allCount = getCount(filteredSpecimens).toString();
     const GPSCountSpan = document.getElementById('specimen-count-gps');
     const allCountSpan = document.getElementById('specimen-count-all');
 
@@ -415,12 +421,16 @@ export function filterSpecimensInMapAndTable(
 
     // Create markers on the Leaflet map for the filtered specimens
     createSpecimenMarkers(specimensWithGPS, markers);
-    // Create rows in the table for the filtered specimens
-    createSpecimenTableRows(filteredSpecimens);
 
-    // Filter the specimen table
-    // filterTable(filteredSpecimens, specimens, tableBodyRows);
-    filterTable(filteredSpecimens, specimens);
+    // We don't want to overwrite the initial rows rendered on the server unless
+    // this flag explicitly tells us to do so (like when searching/filtering)
+    if (renderTable) {
+        // Create rows in the table for the filtered specimens
+        createSpecimenTableRows(filteredSpecimens);
+
+        // Filter the specimen table
+        filterTable(filteredSpecimens, specimens);
+    }
 
     const tableContainer = document.querySelector('div.table-container');
     const emptyTable = document.getElementById('empty-table');
@@ -513,12 +523,17 @@ export async function initializePage() {
         unidInput.disabled = false;
     }
 
+    const hasActiveFilters = Boolean(speciesParam || stateParam || dateParam)
+    || identifiedParam === 'false'
+    || unidentifiedParam === 'false';
+
     filterSpecimensInMapAndTable(
         [speciesInput, stateInput, dateInput],
         [idInput, unidInput],
         specimens,
         markers,
         currentURL,
+        hasActiveFilters,
     );
 
     [idInput, unidInput].forEach((input) => {
@@ -540,6 +555,7 @@ export async function initializePage() {
     filters.addEventListener('submit', (e) => {
         e.preventDefault();
         toggleLoader(true);
+        const renderTable = true;
         // Set a timeout here before filtering the specimens
         // Otherwise, the loader won't appear for some unknown reason
         setTimeout(() => {
@@ -549,6 +565,7 @@ export async function initializePage() {
                 specimens,
                 markers,
                 currentURL,
+                renderTable,
             );
         }, 100);
     });

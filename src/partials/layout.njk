@@ -4,11 +4,19 @@
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="color-scheme" content="dark light" />
+        <script>
+            (function() {
+                const savedTheme = localStorage.getItem('theme');
+                if (savedTheme) {
+                    document.querySelector('meta[name="color-scheme"]').setAttribute('content', savedTheme);
+                }
+            })();
+        </script>
 
         <title>{{ title or eleventyComputed.title }}</title>
         <meta name="description" content="{{ description }}" />
 
-        <link rel="icon" href="/assets/favicon.svg" type="image/svg+html" />
+        <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
         <link rel="alternate icon" href="/assets/favicon.png" type="image/png" />
         <link rel="mask-icon" href="/assets/favicon.svg" />
 

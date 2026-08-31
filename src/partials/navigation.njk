@@ -17,19 +17,19 @@
                 </button>
             </li>
             <li>
-                <a href="/about">About</a>
-            </li>
-            <li>
                 <a href="/specimens">Specimens</a>
-            </li>
-            <li>
-                <a href="/collecting-trips">Trips</a>
             </li>
             <li>
                 <a href="/species">Species</a>
             </li>
             <li>
                 <a href="/labels">Labels</a>
+            </li>
+            <li>
+                <a href="/collecting-trips">Trips</a>
+            </li>
+            <li>
+                <a href="/about">About</a>
             </li>
         </ul>
     </nav>
@@ -42,4 +42,15 @@
             <span hidden id="search-button-label">Submit</span>
         </button>
     </form>
+    <button id="color-mode">
+        <span id="system-mode" hidden>
+            {% include "uxwing/uxwing-contrast-icon.njk" %}
+        </span>
+        <span id="light-mode" hidden>
+            {% include "uxwing/uxwing-sun-icon.njk" %}
+        </span>
+        <span id="dark-mode" hidden>
+            {% include "uxwing/uxwing-moon-icon.njk" %}
+        </span>
+    </button>
 </div>

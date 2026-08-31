@@ -2,7 +2,52 @@
 title: Home Page | MEMC
 description: The home page for the MEM Collection site.
 layout: layout.njk
+css: ['rel=stylesheet href=/css/home.css']
 ---
 
 <h1>Megan E. McCarty Collection</h1>
-<p>This site is currently under construction.</p>
+<h2 class="tag-line">A personal website for my entomology collection</h2>
+
+<p>I'm a lepidopterist turned software engineer. This site combines my two passions of collecting butterflies and moths with my love of coding. It's a perpetual work-in-progress; eventually, I'll get around to adding images (both of specimens and live insects) and collecting trip notes.</p>
+
+<h2>Current stats</h2>
+<ul class="current-stats">
+    <li>
+        <span class="number-stat">{{ specimens.length.toLocaleString() }}</span>
+        specimens
+    </li>
+    <li>
+        <span class="number-stat">{{ orders.length.toLocaleString() }}</span>
+        orders
+    </li>
+    <li>
+        <span class="number-stat">{{ families.length.toLocaleString() }}</span>
+        families
+    </li>
+    <li>
+        <span class="number-stat">{{ pages.length.toLocaleString() }}</span>
+        species
+    </li>
+</ul>
+
+<h2>Explore</h2>
+<ul class="explore">
+    <li>
+        <span class="explore-icon browse-specimens-icon">{% include "placeholder.njk" %}</span>
+        <span class="explore-title">Specimens</span>
+        <span class="explore-details">Search by species, state, and/or date. Specimens with GPS data appear on a map, while all species display in a table or grid.</span>
+        <a href="/specimens/">Browse specimens {% include "uxwing/uxwing-arrow-right-icon.njk" %}</a>
+    </li>
+    <li>
+        <span class="explore-icon browse-species-icon">{% include "allfreesvg/allfreesvg-live-butterfly-icon.njk"%}</span>
+        <span class="explore-title">Species</span>
+        <span class="explore-details">Find a species by scientific or common name, or drill down through order and family pages.</span>
+        <a href="/species/">Browse species {% include "uxwing/uxwing-arrow-right-icon.njk" %}</a>
+    </li>
+    <li>
+        <span class="explore-icon generate-labels-icon">{% include "uxwing/uxwing-text-document-icon.njk" %}</span>
+        <span class="explore-title">Labels</span>
+        <span class="explore-details">Create printable specimen labels. Use a robust set of filters to narrow down the number of labels generated.</span>
+        <a href="/labels/">Generate labels {% include "uxwing/uxwing-arrow-right-icon.njk" %}</a>
+    </li>
+</ul>

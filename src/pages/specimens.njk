@@ -44,7 +44,7 @@ js: [
             <p class="input-hint" id="date-input-hint">
                 Full or partial date. Examples: '2021-08-26', '26 August 2021', 'August 2021'
             </p>
-            <input aria-describedby="date-input-hint" id="date-input" inputmode="numeric" type="text" />
+            <input aria-describedby="date-input-hint" id="date-input" inputmode="text" type="text" />
         </div>
     </div>
     <div class="checkboxes-container">
@@ -79,8 +79,7 @@ js: [
 <a class="visually-hidden" href="#search-header" id="skip-map-back">Back to search form</a>
 
 <h2 id="table-header" tabindex="-1">Table: <span id="specimen-count-all"></span></h2>
-<p id="empty-table">No data to display! Use the form above to search for some specimens.</p>
-<div class="table-container" hidden>
+<div class="table-container">
     <table aria-labelledby="table-caption" role="table">
         <caption hidden id="table-caption">Specimens in collection: <span id="specimen-count">{{ specimens.length }}</span></caption>
         <thead>
@@ -137,10 +136,14 @@ js: [
             </tr>
         </thead>
         <tbody>
-            {# {% for specimen in specimens %}
+            {% for specimen in specimens %}
                 <tr>
                     <td><a href="/specimens/{{ specimen.usi.toLowerCase() }}">{{ specimen.usi }}</a></td>
-                    {% if specimen.genus.name %}
+                    {% if specimen.taxon.trinomial %}
+                        <td class="italics">{{ specimen.taxon.trinomial }}</td>
+                    {% elif specimen.taxon.binomial %}
+                        <td class="italics">{{ specimen.taxon.binomial }}</td>
+                    {% elif specimen.genus.name %}
                         <td class="italics">{{ specimen.taxon.name }}</td>
                     {% else %}
                         <td>{{ specimen.taxon.name }}</td>
@@ -151,7 +154,7 @@ js: [
                     <td>{{ specimen.locality.name }}</td>
                     <td>{{ specimen.num_date }}</td>
                 </tr>
-            {% endfor %} #}
-        </body>
+            {% endfor %}
+        </tbody>
     </table>
 </div>

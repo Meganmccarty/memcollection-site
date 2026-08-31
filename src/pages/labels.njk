@@ -16,7 +16,6 @@ js: [
         Use the form to create labels for a subset of specimens,
         or leave all fields blank to generate a label for each specimen in the database.
     </p>
-    <br />
     <p>
         Note: The generated labels are optimized for printing from <em>Firefox only</em>.
         Chrome cannot render fonts below 4pt, and Safari is not as precise when dealing with decimals (e.g., 2.75pt).
@@ -28,7 +27,7 @@ js: [
         <legend>USI Filter (Optional)</legend>
         <label for="usi-list-input">
             List of USIs to Filter
-            <input type="tex" id="usi-list-input" name="usi_input_text"></input>
+            <input id="usi-list-input" inputmode="text" name="usi_input_text" type="text"></input>
         </label>
         <label for="usi-mode-input">
             USI Filter Mode
@@ -186,11 +185,11 @@ js: [
         </label>
         <label for="latitude-input">
             Latitude
-            <input id="latitude-input" inputmode="decimal" name="gps_lat" type="number"/>
+            <input id="latitude-input" inputmode="text" name="gps_lat" type="number"/>
         </label>
         <label for="longitude-input">
             Longitude
-            <input id="longitude-input" inputmode="decimal" name="gps_long" type="number"/>
+            <input id="longitude-input" inputmode="text" name="gps_long" type="number"/>
         </label>
         <label for="elevation-input">
             Elevation (meters)
@@ -268,7 +267,7 @@ js: [
         </label>
         <label for="time-input">
             Time of Day
-            <input id="time-input" inputmode="text" name="time_of_day" type="time"/>
+            <input id="time-input" inputmode="text" name="time_of_day" type="text"/>
         </label>
         <label for="habitat-input">
             Habitat

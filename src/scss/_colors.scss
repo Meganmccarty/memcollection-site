@@ -65,6 +65,7 @@
     --w-color-text-label: light-dark(#2D1F5F, var(--w-color-grey-150));
     --w-color-text-context: light-dark(var(--w-color-grey-600), var(--w-color-grey-50));
     --w-color-text-meta: light-dark(var(--w-color-grey-400), var(--w-color-grey-150));
+    --w-color-text-stat: light-dark(var(--w-color-primary), #C9BBFF);
     --w-color-text-placeholder: light-dark(var(--w-color-grey-400), var(--w-color-grey-200));
     --w-color-text-link-default: light-dark(var(--w-color-secondary), #06B0B1);
     --w-color-text-link-hover: light-dark(var(--w-color-secondary-400), var(--w-color-secondary-75));
@@ -81,6 +82,8 @@
     --w-color-icon-primary-hover: light-dark(var(--w-color-primary-200), var(--w-color-grey-50));
     --w-color-icon-secondary: light-dark(var(--w-color-grey-400), var(--w-color-grey-150));
     --w-color-icon-secondary-hover: light-dark(var(--w-color-primary-200), var(--w-color-grey-50));
+    --w-color-icon-green-bg: light-dark(var(--w-color-secondary-50), var(--w-color-secondary-600));
+    --w-color-icon-green: light-dark(var(--w-color-secondary-400), var(--w-color-secondary-75));
 
     /* Borders */
     --w-color-border-furniture: light-dark(var(--w-color-grey-100), var(--w-color-grey-500));

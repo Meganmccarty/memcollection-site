@@ -225,7 +225,7 @@ describe('createCard', () => {
         const card = createCard(makePage());
         const taxonNumbers = card.querySelector('.taxon-numbers');
         expect(taxonNumbers).not.toBeNull();
-        expect(card.querySelector('.p3')?.textContent).toBe('PS# 77a0001');
+        expect(card.querySelector('.ps')?.textContent).toBe('PS# 77a0001');
         expect(card.querySelector('.mona')?.textContent).toBe('MONA# 4157.00');
     });
 
@@ -233,7 +233,7 @@ describe('createCard', () => {
         const page = makePage({ species: { ...makePage().species, mona: null } });
         const card = createCard(page);
         expect(card.querySelector('.taxon-numbers')).not.toBeNull();
-        expect(card.querySelector('.p3')?.textContent).toBe('PS# 77a0001');
+        expect(card.querySelector('.ps')?.textContent).toBe('PS# 77a0001');
     });
 
     it('displays taxon numbers when only MONA number is present', () => {
