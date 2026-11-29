@@ -51,7 +51,9 @@ describe('toggleMenu()', () => {
     it('shows menu if "action" = "show"', () => {
         // Open the menu
         const event = new MouseEvent('click');
-        toggleMenu(event, [menu, overlay], closeMenuBtn, 'show');
+        toggleMenu({
+ e: event, elements: [menu, overlay], btn: closeMenuBtn, action: 'show',
+});
 
         // Expect menu to be shown
         expect(menu.classList).toContain('show');
@@ -64,7 +66,9 @@ describe('toggleMenu()', () => {
 
         // Close the menu
         const event = new MouseEvent('click');
-        toggleMenu(event, [menu, overlay], openMenuBtn, 'hide');
+        toggleMenu({
+ e: event, elements: [menu, overlay], btn: openMenuBtn, action: 'hide',
+});
 
         // Expect menu to be hidden
         expect(menu.classList).not.toContain('show');
@@ -78,7 +82,9 @@ describe('toggleMenu()', () => {
 
         // Create mouse event that is triggered with "Spacebar"/"Enter" so the menu closes
         const event = new MouseEvent('click', { detail: 0 });
-        toggleMenu(event, [menu, overlay], openMenuBtn, 'hide');
+        toggleMenu({
+ e: event, elements: [menu, overlay], btn: openMenuBtn, action: 'hide',
+});
 
         // Expect focus to be moved to open menu button
         expect(document.activeElement).toBe(openMenuBtn);

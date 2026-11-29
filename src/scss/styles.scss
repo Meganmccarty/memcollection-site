@@ -1,50 +1,5 @@
 @use 'colors';
 
-:root {
-    /* ----- GREENS ----- */
-    --dark-green-level-1: rgb(6 78 59);
-    --dark-green-level-2: rgb(6 95 70);
-    --dark-green-level-3: rgb(4 120 87);
-    --medium-green-level-1: rgb(5 150 104);
-    --medium-green-level-2: rgb(16 185 129);
-    --medium-green-level-3: rgb(52 211 153);
-    --light-green-level-1: rgb(110 231 183);
-    --light-green-level-2: rgb(167 243 208);
-    --light-green-level-3: rgb(209 250 229);
-    --light-green-level-4: rgb(236 253 245);
-
-    /* ----- PINKS ----- */
-    --dark-pink-level-1: rgb(80 7 36);
-    --dark-pink-level-2: rgb(131 24 67);
-    --dark-pink-level-3: rgb(157 23 77);
-    --medium-pink-level-1: rgb(190 24 93);
-    --medium-pink-level-2: rgb(219 39 119);
-    --medium-pink-level-3: rgb(236 72 153);
-    --light-pink-level-1: rgb(244 114 182);
-    --light-pink-level-2: rgb(255 174 218);
-    --light-pink-level-3: rgb(251 207 232);
-    --light-pink-level-4: rgb(252 231 243);
-
-    /* ----- BLACKS ----- */
-    --black: rgb(24 24 27);
-    --off-black: rgb(39 39 42);
-    --black-20-percent: rgb(0 0 0 / 20%);
-    --black-90-percent: rgb(0 0 0 / 90%);
-
-    /* ----- GRAYS ---- */
-    --dark-gray-level-1: rgb(63 63 70);
-    --dark-gray-level-2: rgb(82 82 91);
-    --medium-gray-level-1: rgb(113 113 122);
-    --medium-gray-level-2: rgb(161 161 170);
-    --light-gray-level-1: rgb(212 212 216);
-    --light-gray-level-2: rgb(228 228 231);
-    --light-gray-level-3: rgb(244 244 245);
-
-    /* ----- WHITES ----- */
-    --white: rgb(255 255 255);
-    --off-white: rgb(250 250 250);
-}
-
 html {
     font-family: Lato, 'Helvetica Neue', Arial, Helvetica, sans-serif;
     font-weight: 400;
@@ -53,12 +8,13 @@ html {
 
 body {
     background-color: var(--w-color-surface-page);
+    line-height: 1.5rem;
     margin: 0;
 }
 
 main {
     min-height: 100vh;
-    padding: 0;
+    padding: 2rem 4rem;
 
     #overlay {
         background-color: var(--w-color-surface-header);
@@ -88,34 +44,46 @@ h6 {
 }
 
 h1 {
-    border-bottom: 0.125rem solid var(--w-color-border-furniture);
-    font-size: 2rem;
-    padding: 0 0 0.75rem;
+    font-size: 3.5rem;
+    line-height: 5.25rem;
 }
 
 h2 {
     font-size: 1.75rem;
+    line-height: 2.625rem;
+    margin: 3.5rem 1.5rem 1rem;
+}
+
+h2:first-of-type {
+    margin: 1.5rem 1.5rem 1rem;
 }
 
 h3 {
     font-size: 1.5rem;
+    line-height: 2.25rem;
 }
 
 h4 {
     font-size: 1.25rem;
+    line-height: 1.875rem;
 }
 
 h5 {
     font-size: 1rem;
+    line-height: 1.5rem;
 }
 
 h6 {
     font-size: 0.875rem;
+    line-height: 1.3125rem;
 }
 
 p {
     color: var(--w-color-text-context);
-    margin: 0 1.5rem;
+    font-size: 1.125rem;
+    line-height: 1.6875rem;
+    margin: 1rem 1.5rem;
+    max-width: 68ch;
 }
 
 a {
@@ -141,6 +109,7 @@ button {
     background-color: var(--w-color-surface-button-default);
     border: 0.0625rem solid var(--w-color-border-button-outline-default);
     color: var(--w-color-text-button);
+    font: inherit;
 
     &:disabled {
         background-color: var(--w-color-surface-button-inactive);
@@ -164,6 +133,7 @@ input {
     border-radius: 0.25rem;
     box-sizing: border-box;
     color: var(--w-color-text-context);
+    font: inherit;
     padding: 0 0.75rem;
 
     &:hover {
@@ -178,6 +148,10 @@ input {
         background-color: var(--w-color-surface-field-inactive);
         border: 0.0625rem solid var(--w-color-border-field-inactive);
     }
+}
+
+select {
+    font: inherit;
 }
 
 label {
@@ -205,7 +179,7 @@ table {
     }
 
     tbody {
-        color: var(--w-color-border-interactive-more-contrast-hover);
+        color: var(--w-color-text-context);
 
         tr:nth-child(odd) {
             background-color: light-dark(var(--w-color-grey-100), var(--w-color-grey-500));
@@ -218,8 +192,10 @@ table {
 }
 
 footer {
-    color: var(--w-color-text-context);
-    margin: 3rem 1rem 1rem;
+    background-color: var(--w-color-surface-menus);
+    color: var(--w-color-text-label-menus-active);
+    margin: 1.5rem 0 0;
+    padding: 1.5rem 1rem 1.5rem 2.75rem;
 }
 
 .hide {
@@ -255,29 +231,6 @@ footer {
     padding: 0 0 0 1.5rem;
 }
 
-@media (min-width: 1300px) {
-    main {
-        padding: 0 5rem;
-    }
-}
-
-@media (min-width: 1460px) {
-    main {
-        padding: 0 10rem;
-    }
-}
-
-@media (min-width: 1620px) {
-    main {
-        padding: 0 15rem;
-    }
-}
-
-@media (min-width: 1780px) {
-    main {
-        padding: 0 20rem;
-    }
-}
 
 @media print {
     header,

@@ -26,7 +26,7 @@ export function trapFocus(e: KeyboardEvent, element: HTMLElement) {
     if (isTabPressed && e.shiftKey && document.activeElement === firstFocusableEl) {
         (lastFocusableEl as HTMLElement).focus();
         e.preventDefault();
-    } else if (document.activeElement === lastFocusableEl) {
+    } else if (isTabPressed && !e.shiftKey && document.activeElement === lastFocusableEl) {
         (firstFocusableEl as HTMLElement).focus();
         e.preventDefault();
     }

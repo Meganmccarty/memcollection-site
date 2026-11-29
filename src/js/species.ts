@@ -159,7 +159,7 @@ export function createCard(page: SpeciesPage): HTMLLIElement {
         const psSpan = document.createElement('span');
         const monaSpan = document.createElement('span');
 
-        psSpan.classList.add('p3');
+        psSpan.classList.add('ps');
         psSpan.textContent = `PS# ${ps}`;
         monaSpan.classList.add('mona');
         monaSpan.textContent = `MONA# ${mona}`;

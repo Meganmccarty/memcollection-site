@@ -135,7 +135,17 @@ export function transformData(data: SpecimenLabel[]) {
     // Clear out old labels
     labelOutput.innerHTML = '';
 
-    const renderedLabels = data.map((label) => buildLabel(label));
+    const sortedData = data.sort((a, b) => {
+        const aUsiSplit = a.usi.split('-')[1];
+        const bUsiSplit = b.usi.split('-')[1];
+
+        const aUsiFloat = parseFloat(aUsiSplit);
+        const bUsiFloat = parseFloat(bUsiSplit);
+
+        return aUsiFloat - bUsiFloat;
+    });
+
+    const renderedLabels = sortedData.map((label) => buildLabel(label));
     labelOutput.innerHTML = renderedLabels.join('');
 
     const countMessage = `${renderedLabels.length} labels generated for the above data`;

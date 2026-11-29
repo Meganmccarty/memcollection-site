@@ -519,6 +519,7 @@ describe('filterSpecimensInMapAndTable', () => {
 
     it('updates the URL search params', () => {
         const currentURL = new URL('http://localhost');
+        const renderTable = true;
         speciesInput.value = 'danaus';
 
         filterSpecimensInMapAndTable(
@@ -527,6 +528,7 @@ describe('filterSpecimensInMapAndTable', () => {
             mockSpecimens,
             mockMarkers,
             currentURL,
+            renderTable,
         );
 
         expect(currentURL.searchParams.get('species')).toBe('danaus');
@@ -534,6 +536,7 @@ describe('filterSpecimensInMapAndTable', () => {
 
     it('updates the GPS and total specimen counts', () => {
         const currentURL = new URL('http://localhost');
+        const renderTable = true;
 
         filterSpecimensInMapAndTable(
             [speciesInput, stateInput, dateInput],
@@ -541,6 +544,7 @@ describe('filterSpecimensInMapAndTable', () => {
             mockSpecimens,
             mockMarkers,
             currentURL,
+            renderTable,
         );
 
         expect(document.getElementById('specimen-count-gps')?.innerText).toContain('specimens');
@@ -549,6 +553,7 @@ describe('filterSpecimensInMapAndTable', () => {
 
     it('reveals the table container and hides the empty table message', () => {
         const currentURL = new URL('http://localhost');
+        const renderTable = true;
 
         filterSpecimensInMapAndTable(
             [speciesInput, stateInput, dateInput],
@@ -556,6 +561,7 @@ describe('filterSpecimensInMapAndTable', () => {
             mockSpecimens,
             mockMarkers,
             currentURL,
+            renderTable,
         );
 
         expect(document.querySelector('div.table-container')?.hasAttribute('hidden')).toBe(false);
@@ -564,6 +570,7 @@ describe('filterSpecimensInMapAndTable', () => {
 
     it('hides the loader after filtering', () => {
         const currentURL = new URL('http://localhost');
+        const renderTable = true;
 
         filterSpecimensInMapAndTable(
             [speciesInput, stateInput, dateInput],
@@ -571,6 +578,7 @@ describe('filterSpecimensInMapAndTable', () => {
             mockSpecimens,
             mockMarkers,
             currentURL,
+            renderTable,
         );
 
         expect(document.getElementById('loader')?.classList.contains('hide')).toBe(true);

@@ -94,6 +94,22 @@ const emptyFormObject: LabelForm = {
 
 let formData: LabelForm = { ...emptyFormObject };
 
+// Fields whose values come from a <select> or are numeric: match exactly, not by substring
+const EXACT_MATCH_KEYS = new Set<FilterableKey>([
+    'determined_year',
+    'preparation',
+    'sex',
+    'stage',
+    'labels_printed',
+    'labeled',
+    'photographed',
+    'identified',
+    'day',
+    'month',
+    'year',
+    'method',
+]);
+
 /**
  * Updates the USI filter mode and list
  * @param usiInputText - The user's input text
@@ -124,6 +140,24 @@ export function addChangeEvent(
 }
 
 let submitTimeout: NodeJS.Timeout;
+
+/**
+ * Checks whether one specimen matches one filter value.
+ * Dropdown and numeric fields must match exactly; free-text fields keep partial matching.
+ */
+export function matchesFilter(
+    specimen: SpecimenLabel,
+    key: FilterableKey,
+    value: LabelForm[FilterableKey],
+): boolean {
+    const specimenValue = String(specimen[key] ?? '').trim().toLowerCase();
+    const filterValue = String(value).trim().toLowerCase();
+
+    if (EXACT_MATCH_KEYS.has(key)) {
+        return specimenValue === filterValue;
+    }
+    return specimenValue.includes(filterValue);
+}
 
 /**
  * Handles the submitting of the label generator form
@@ -181,9 +215,7 @@ export async function handleSubmit(event: SubmitEvent, data: SpecimenLabel[]) {
                     FilterableKey,
                     LabelForm[FilterableKey],
                 ][]
-            ).every(([key, value]) => String(specimen[key])
-                .toLowerCase()
-                .includes(String(value).toLowerCase())));
+            ).every(([key, value]) => matchesFilter(specimen, key, value)));
 
             transformData(filteredSpecimens);
         }

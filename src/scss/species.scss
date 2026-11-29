@@ -1,6 +1,6 @@
 @use 'shared-styles/taxon';
 
-form {
+form.filters {
     background-color: var(--w-color-surface-dashboard-panel);
     border: 0.125rem solid var(--w-color-border-furniture);
     border-radius: 0.25rem;
@@ -22,7 +22,8 @@ form {
             width: 100%;
 
             .input-hint {
-                font-size: 0.75rem;
+                color: var(--w-color-text-label);
+                font-size: 0.875rem;
                 margin: 0.125rem 0 0;
                 padding: 0;
             }
@@ -40,6 +41,7 @@ form {
                     border-radius: 0.25rem;
                     box-sizing: border-box;
                     color: var(--w-color-text-context);
+                    font-size: 1rem;
                     padding: 0 0.75rem;
 
                     &:hover {

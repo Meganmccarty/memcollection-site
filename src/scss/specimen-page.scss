@@ -23,13 +23,19 @@
 
         tr {
             th {
-                padding: 0 0.5rem 0 0;
+                border-bottom: 0.125rem solid var(--w-color-border-furniture);
+                padding: 0.5rem 0.75rem;
                 text-align: right;
-                width: 25%;
+                width: 30%;
             }
-
+            
             td {
-                padding: 0 0 0 0.5rem;
+                border-bottom: 0.125rem solid var(--w-color-border-furniture);
+                padding: 0.5rem 0.75rem;
+
+                p {
+                    margin: 0;
+                }
             }
         }
     }

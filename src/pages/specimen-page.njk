@@ -26,11 +26,7 @@ tag: specimenPage
     {{ specimen.usi }}: 
     {% if specimen.taxon.common_name %}{{ specimen.taxon.common_name }} {% endif %} 
     {% if specimen.subspecies or specimen.species %}
-        (<i>
-            <a href="/orders/{{ specimen.order.name.toLowerCase() }}/families/{{ specimen.family.name.toLowerCase() }}/species/{{ specimen.genus.name.toLowerCase() }}-{{ specimen.species.name.toLowerCase() }}">
-                {% if specimen.taxon.trinomial %}{{ specimen.taxon.trinomial }}{% elif specimen.taxon.binomial %}{{ specimen.taxon.binomial }}{% else %}{{ specimen.taxon.name }}{% endif %}
-            </a>
-        </i>)
+        (<i><a href="/orders/{{ specimen.order.name.toLowerCase() }}/{{ specimen.family.name.toLowerCase() }}/{{ specimen.genus.name.toLowerCase() }}-{{ specimen.species.name.toLowerCase() }}">{% if specimen.taxon.trinomial %}{{ specimen.taxon.trinomial }}{% elif specimen.taxon.binomial %}{{ specimen.taxon.binomial }}{% else %}{{ specimen.taxon.name }}{% endif %}</a></i>)
     {% elif specimen.genus %}
         (<i>{{ specimen.taxon.name }}</i>)
     {% elif specimen.taxon.name %}
@@ -86,10 +82,10 @@ tag: specimenPage
             <td>{{ specimen.taxon.common_name }}</td>
         </tr>
         {% endif %}
-        {% if specimen.taxon.p3 %}
+        {% if specimen.taxon.ps %}
         <tr>
-            <th>P3 Number</th>
-            <td>{{ specimen.taxon.p3 }}</td>
+            <th>PS Number</th>
+            <td>{{ specimen.taxon.ps }}</td>
         </tr>
         {% endif %}
         {% if specimen.taxon.mona %}
