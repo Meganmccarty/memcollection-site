@@ -6,7 +6,7 @@ import * as testSpeciesPages from './fixtures/species-pages.json' with { type: '
 config({ path: `.env.${process.env.NODE_ENV}` });
 
 export default async function getSpeciesPages() {
-    if (process.env.ENV === 'ci') {
+    if (process.env.NODE_ENV === 'ci') {
         return testSpeciesPages.default.items;
     }
 

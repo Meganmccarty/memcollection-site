@@ -6,7 +6,7 @@ import * as testTribes from './fixtures/tribes.json' with { type: 'json' };
 config({ path: `.env.${process.env.NODE_ENV}` });
 
 export default async function getTribes() {
-    if (process.env.ENV === 'ci') {
+    if (process.env.NODE_ENV === 'ci') {
         return testTribes.default.items;
     }
 

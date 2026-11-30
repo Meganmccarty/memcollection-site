@@ -6,7 +6,7 @@ import * as testSpecimens from './fixtures/specimens.json' with { type: 'json' }
 config({ path: `.env.${process.env.NODE_ENV}` });
 
 export default async function getSpecimens() {
-    if (process.env.ENV === 'ci') {
+    if (process.env.NODE_ENV === 'ci') {
         return testSpecimens.default.items;
     }
 

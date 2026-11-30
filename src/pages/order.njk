@@ -9,10 +9,7 @@ eleventyComputed:
     description: "The detail page for the order {{ order.name }}"
 layout: layout.njk
 css: ['rel=stylesheet href=/css/shared-styles/taxon.css']
-js: [
-    'defer src=/js/orders.js type=module',
-    'defer src=/js/orders.legacy.js nomodule'
-]
+js: ['defer src=/js/orders.js type=module']
 permalink: "/orders/{{ order.name.toLowerCase() }}/"
 ---
 

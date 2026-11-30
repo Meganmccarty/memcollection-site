@@ -23,6 +23,21 @@ export function initializeSpecimenMap(lat: number, long: number, zoom: number): 
     const map = initializeLeafletMap(lat, long, zoom, 'specimen-map');
     const icon = createSpecimenIcon(isSpecimenIdentified());
     L.marker([lat, long], { alt: 'Specimen location', icon }).addTo(map);
+
+    // Fix missing accessible name for leaflet layers "button"
+    const layersButton = document.querySelector('a.leaflet-control-layers-toggle');
+
+    if (layersButton) {
+        layersButton.ariaLabel = 'Map Layers';
+    }
+
+    // Fix accessible name for leaflet icon "button"
+    const specimenIcon = document.querySelector('img.leaflet-marker-icon');
+
+    if (specimenIcon) {
+        specimenIcon.ariaLabel = 'Specimen location';
+    }
+
     return map;
 }
 

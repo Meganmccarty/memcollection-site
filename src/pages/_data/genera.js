@@ -6,7 +6,7 @@ import * as testGenera from './fixtures/genera.json' with { type: 'json' };
 config({ path: `.env.${process.env.NODE_ENV}` });
 
 export default async function getGenera() {
-    if (process.env.ENV === 'ci') {
+    if (process.env.NODE_ENV === 'ci') {
         return testGenera.default.items;
     }
 

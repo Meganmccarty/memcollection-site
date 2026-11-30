@@ -6,6 +6,9 @@
             "axe",
             "htmlcs"
         ],
-        "ignore": ["color-contrast"]
+        "ignore": ["color-contrast"],
+        "chromeLaunchConfig": {
+            "args": ["--no-sandbox", "--disable-setuid-sandbox"]
+        }
     }
 }

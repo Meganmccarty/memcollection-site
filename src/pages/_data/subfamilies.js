@@ -6,7 +6,7 @@ import * as testSubfamilies from './fixtures/subfamilies.json' with { type: 'jso
 config({ path: `.env.${process.env.NODE_ENV}` });
 
 export default async function getSubfamilies() {
-    if (process.env.ENV === 'ci') {
+    if (process.env.NODE_ENV === 'ci') {
         return testSubfamilies.default.items;
     }
 

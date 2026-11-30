@@ -6,7 +6,7 @@ import * as testOrders from './fixtures/orders.json' with { type: 'json' };
 config({ path: `.env.${process.env.NODE_ENV}` });
 
 export default async function getOrders() {
-    if (process.env.ENV === 'ci') {
+    if (process.env.NODE_ENV === 'ci') {
         return testOrders.default.items;
     }
 

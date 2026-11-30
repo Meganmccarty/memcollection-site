@@ -6,30 +6,10 @@ export default function(eleventyConfig) {
         watch: [
             './dist/css/**/*.css',
         ]
-        // module: "@11ty/eleventy-server-browsersync",
-        // files: './dist/css/**/*.css',
-        // snippetOptions: {
-        //     rule: {
-        //         match: /<\/body>/i,
-        //         fn(snippet, match) {
-        //             const { src } = /src='(?<src>[^']+)'/u.exec(snippet).groups;
-      
-        //             return `<script>${generateScript(src)}</script>${match}`;
-        //         },
-        //     }
-        // },
     });
 
     eleventyConfig.addPassthroughCopy({ 'src/public': '/assets' });
     eleventyConfig.addPassthroughCopy({ 'src/.htaccess': '.htaccess' });
-      
-    // function generateScript(src) {
-    //     return `
-    //     let script = document.createElement('script');
-    //     script.setAttribute('async', '');
-    //     script.setAttribute('src', '${src}');
-    //     document.body.appendChild(script);`;
-    // }
 
     eleventyConfig.addNunjucksFilter(
         "findFeaturedByFamily",

@@ -17,6 +17,11 @@ jobs:
           node-version: '22.x'
       - name: install npm dependencies
         run: npm ci
+      - name: run HTML linter
+        env:
+          NODE_ENV: ci
+          API_BASE_URL: ${{ secrets.API_BASE_URL }}
+        run: npm run lint:html
       - name: run CSS linter
         run: npm run lint:css
       - name: run JS linter
@@ -26,7 +31,6 @@ jobs:
       - name: run e2e tests
         env:
           NODE_ENV: ci
-          ENV: ci
           API_BASE_URL: ${{ secrets.API_BASE_URL }}
         uses: cypress-io/github-action@v5
         with:
