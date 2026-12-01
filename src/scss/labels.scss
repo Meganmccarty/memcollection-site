@@ -213,6 +213,10 @@
         display: none;
     }
 
+    main {
+        padding: 0;
+    }
+
     // #label-output {
     //     background-color: var(--white);
     //     color: var(--black);
@@ -305,7 +309,7 @@
             .label-locality,
             .label-notes,
             .label-taxonomy {
-                border: 1px solid var(--black);
+                border: 1px solid black;
                 display: flex;
                 flex-direction: column;
                 justify-content: center;
